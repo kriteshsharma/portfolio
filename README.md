@@ -1,70 +1,29 @@
-# Getting Started with Create React App
+# Kritesh Sharma — Staff Engineer (Cloud Operations) & SRE Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A high-craft, infrastructure-inspired interactive portfolio built with **React 19, TypeScript, Vite 5, Tailwind CSS, and Three.js**.
 
-## Available Scripts
+## Quick Start (WSL / Ubuntu 24.04)
 
-In the project directory, you can run:
+```bash
+# 1. Install dependencies
+npm install
 
-### `npm start`
+# 2. Start local development server (Ctrl+C cleanly stops the server)
+./run.sh start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# 3. Typecheck and create production build
+./run.sh build
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+# 4. Preview production build locally
+./run.sh preview
 
-### `npm test`
+# 5. Clean build artifacts
+./run.sh clean
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Architecture & Highlights
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Tech Stack:** Vite 5 + React 19 + TypeScript + Tailwind CSS 3 + Three.js + `@lucasmarkes/hairline` + Lucide React
+- **Resume Management:** Hosted via Google Drive (`PROFILE.resumeUrl` in `src/data/portfolio.ts`, overridable via `VITE_RESUME_URL`) — update the file via Google Drive *Manage versions* with zero redeploys and no personal phone number in git history.
+- **Security:** Strict Content-Security-Policy on production preview, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`, Base64-obfuscated contact email, and `localhost`-only dev binding.
+- **Deployment:** Automated GitHub Pages deployment via `.github/workflows/deploy.yml` on push to `main`.
